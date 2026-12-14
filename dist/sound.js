@@ -72,7 +72,7 @@ export function createSound() {
     mode(nextMode) { mode = nextMode; modeGain(); },
     mute(value) { muted = value; modeGain(); if (!value) unlock(); },
     fx(name) {
-      if (muted || !audio || audio.state !== 'running') return;
+      if (muted || !audio || audio.state === 'closed') return;
       const now = audio.currentTime;
       if (name === 'shot') tone(920, 370, .055, .036, 'square');
       else if (name === 'burst') tone(215, 55, .21, .15, 'sawtooth');

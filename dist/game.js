@@ -27,6 +27,7 @@ let lastFrame = 0;
 let accumulator = 0;
 let bannerUntil = 0;
 let ready = false;
+let singleShot = false;
 let hudStamp = '';
 const pad = (value, length = 2) => String(value).padStart(length, '0');
 const clock = seconds => `${pad(Math.floor(seconds / 60))}:${pad(Math.floor(seconds % 60))}`;
@@ -48,6 +49,7 @@ function setMode(next) {
   touchMoves.clear();
   touchShots.clear();
   drag = null;
+  singleShot = false;
   controls.target = null;
   accumulator = 0;
   sound.mode(mode);
@@ -108,8 +110,9 @@ function simulate(dt) {
   const left = keys.has('ArrowLeft') || keys.has('KeyA') || [...touchMoves.values()].includes(-1);
   const right = keys.has('ArrowRight') || keys.has('KeyD') || [...touchMoves.values()].includes(1);
   controls.direction = Number(right) - Number(left);
-  controls.fire = keys.has('Space') || drag !== null || touchShots.size > 0;
+  controls.fire = singleShot || keys.has('Space') || drag !== null || touchShots.size > 0;
   advance(flight, dt, controls);
+  singleShot = false;
   for (const event of flight.events) {
     sound.fx(event.type);
     if (event.type === 'wave') {
@@ -237,6 +240,7 @@ function bindControls() {
     if (event.code === 'Space' && event.target.closest('button')) return;
     event.preventDefault();
     keys.add(event.code);
+    if (event.code === 'Space' && !event.repeat) singleShot = true;
   });
   document.addEventListener('keyup', event => keys.delete(event.code));
   window.addEventListener('blur', pause);
@@ -247,6 +251,7 @@ function bindControls() {
   };
   field.addEventListener('pointerdown', event => {
     if (mode !== 'playing' || event.button !== 0 || drag !== null) return;
+    singleShot = true;
     drag = event.pointerId;
     field.setPointerCapture(drag);
     track(event);
@@ -256,7 +261,10 @@ function bindControls() {
     get(id).addEventListener('pointerdown', event => {
       if (mode !== 'playing' || event.button !== 0) return;
       get(id).setPointerCapture(event.pointerId);
-      if (id === 'touch-fire') touchShots.add(event.pointerId);
+      if (id === 'touch-fire') {
+        touchShots.add(event.pointerId);
+        singleShot = true;
+      }
       else touchMoves.set(event.pointerId, id === 'touch-left' ? -1 : 1);
     });
   }
