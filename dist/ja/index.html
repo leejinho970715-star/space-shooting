@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <base href="../">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080e1e">
+  <meta name="description" content="戦闘機で異星編隊を突破する 3D ピクセル宇宙シューティング。30秒ごとに敵が増速・増援します.">
+  <meta property="og:title" content="スペースシューティング · SPACE SHOOTING">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="30秒ごとに強まる異星編隊を相手に記録更新を目指そう.">
+  <meta property="og:url" content="https://leejinho970715-star.github.io/space-shooting/ja/">
+  <meta property="og:image" content="https://leejinho970715-star.github.io/space-shooting/art/space-og.png">
+  <meta property="og:image:width" content="1734">
+  <meta property="og:image:height" content="907">
+  <meta property="og:image:alt" content="青い環の惑星の前で異星編隊と対峙するピクセル戦闘機">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./art/favicon.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="./art/logo.png">
+  <link rel="stylesheet" href="./style.css?v=wide-field">
+  <title>スペースシューティング · SPACE SHOOTING</title>
+<style data-locales>.language-menu{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:8px max(10px,env(safe-area-inset-left));position:relative;z-index:30;color:#fff;background:#19162a;font:14px system-ui,sans-serif}.language-menu a{color:inherit;padding:5px 10px;text-decoration:none;border:1px solid #777187;border-radius:4px;white-space:nowrap}.language-menu [aria-current]{border-color:#aef2dc;color:#aef2dc}.language-menu a:focus-visible{outline:2px solid #fff}#game>.language-menu{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:max-content;max-width:100%;background:#19162adf}#game:has(>#intro[hidden])>.language-menu{display:none} body:has(>#game)>.language-menu{display:none}</style></head>
+<body><nav class="language-menu" aria-label="Language"><a href="./" lang="ko" hreflang="ko">한국어</a><a href="./en/" lang="en" hreflang="en">English</a><a href="./ja/" lang="ja" hreflang="ja" aria-current="page">日本語</a><a href="./zh/" lang="zh-CN" hreflang="zh-CN">简体中文</a></nav>
+  <main class="cockpit">
+    <header class="top">
+      <div class="brand"><img width="40" height="40" src="./art/logo.png" alt=""><span>SPACE<br>SHOOTING</span></div>
+      <div class="top-actions"><button id="guide-button" class="arcade small" type="button" aria-haspopup="dialog" aria-controls="guide">操作方法</button><button id="sound" class="arcade small" type="button" aria-pressed="false">音あり</button></div>
+    </header>
+    <aside class="panel flight">
+      <div><span>スコア</span><strong id="score">000000</strong></div>
+      <div><span>ベスト</span><strong id="best">000000</strong></div>
+      <div><span>機体耐久</span><strong id="life" aria-label="機体耐久 3">■ ■ ■</strong></div>
+    </aside>
+    <section id="viewport" class="viewport" aria-label="宇宙シューティングの戦場">
+      <canvas id="field" width="520" height="640" tabindex="-1" aria-label="戦闘機と異星生物の戦場"></canvas>
+      <div class="screen-hud"><strong id="wave">WAVE 01</strong><span id="clock">00:00</span><button id="pause" class="arcade small" type="button" hidden>一時停止</button></div>
+      <div id="banner" role="status" hidden></div>
+      <section class="overlay" id="intro">
+        <div class="intro-info"><p class="tag">宇宙編隊シューティング</p><h1 aria-label="スペースシューティング">SPACE<br><em>SHOOTING</em></h1><p>異星の編隊を防ぎ、長く生き残ろう.<br>30秒ごとに敵が増え、速くなります.</p>
+        <button id="start" class="arcade primary" type="button" disabled>素材を読み込み中</button><p id="load-message" role="status" hidden></p></div>
+      </section>
+      <section class="overlay" id="paused" hidden><div class="card"><h2>一時停止</h2><button id="resume" class="arcade primary" type="button">続ける</button><button id="restart" class="arcade" type="button">新しいゲーム</button></div></section>
+      <section class="overlay" id="results" hidden><div class="card"><h2>戦闘終了</h2><strong id="final-score"></strong><p id="summary"></p><button id="retry" class="arcade primary" type="button">再出撃</button></div></section>
+    </section>
+    <div class="touch-actions" id="touch-actions" hidden aria-label="機体のタッチ操作">
+      <button id="touch-left" class="arcade" type="button" aria-label="左へ移動">←</button>
+      <button id="touch-right" class="arcade" type="button" aria-label="右へ移動">→</button>
+      <button id="touch-fire" class="arcade primary" type="button">発射</button>
+    </div>
+    <aside class="panel radar">
+      <span>次の増援まで</span><strong id="next">30s</strong>
+      <progress id="progress" max="30" value="0" aria-label="増援タイマー"></progress>
+      <div class="legend"><span><i class="purple"></i> 三日月の偵察体</span><span><i class="orange"></i> 装甲砲撃体</span><span><i class="green"></i> 発光突撃体</span></div>
+    </aside>
+    <footer class="controls"><span><kbd>←</kbd> <kbd>→</kbd> 移動</span><span><kbd>SPACE</kbd> 発射</span><span><kbd>ESC</kbd> 一時停止</span><span class="touch-hint"><strong>スマホ</strong> 戦場を左右にドラッグして移動・発射.</span></footer>
+  </main>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">遊び方</h2>
+    <h3>スマホ操作</h3>
+    <p>戦場を左右にドラッグすると移動しながら連射。左右ボタンと発射長押しでも操作できます。右上で一時停止.</p>
+    <h3>PC 操作</h3>
+    <p>矢印キーまたは A·Dで左右に移動し、Spaceで発射. Esc または Pで一時停止.</p>
+    <p>敵は急降下しエネルギー弾を撃ちます。30秒ごとに敵の数・速度・攻撃頻度が増します。耐久が尽きると記録を表示します.</p>
+    <form method="dialog"><button class="arcade primary" autofocus>閉じる</button></form>
+  </dialog>
+  <script type="module" src="./ja/game.js?v=touch"></script>
+</body>
+</html>

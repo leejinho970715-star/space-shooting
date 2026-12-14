@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <base href="../">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080e1e">
+  <meta name="description" content="驾驶战机突破外星舰队的 3D 像素太空射击。每30秒敌人变得更多、更快.">
+  <meta property="og:title" content="太空射击 · SPACE SHOOTING">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="30秒敌军就会增强，挑战最高纪录.">
+  <meta property="og:url" content="https://leejinho970715-star.github.io/space-shooting/zh/">
+  <meta property="og:image" content="https://leejinho970715-star.github.io/space-shooting/art/space-og.png">
+  <meta property="og:image:width" content="1734">
+  <meta property="og:image:height" content="907">
+  <meta property="og:image:alt" content="蓝色环形行星前与外星舰队对峙的像素战机">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./art/favicon.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="./art/logo.png">
+  <link rel="stylesheet" href="./style.css?v=wide-field">
+  <title>太空射击 · SPACE SHOOTING</title>
+<style data-locales>.language-menu{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:8px max(10px,env(safe-area-inset-left));position:relative;z-index:30;color:#fff;background:#19162a;font:14px system-ui,sans-serif}.language-menu a{color:inherit;padding:5px 10px;text-decoration:none;border:1px solid #777187;border-radius:4px;white-space:nowrap}.language-menu [aria-current]{border-color:#aef2dc;color:#aef2dc}.language-menu a:focus-visible{outline:2px solid #fff}#game>.language-menu{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:max-content;max-width:100%;background:#19162adf}#game:has(>#intro[hidden])>.language-menu{display:none} body:has(>#game)>.language-menu{display:none}</style></head>
+<body><nav class="language-menu" aria-label="Language"><a href="./" lang="ko" hreflang="ko">한국어</a><a href="./en/" lang="en" hreflang="en">English</a><a href="./ja/" lang="ja" hreflang="ja">日本語</a><a href="./zh/" lang="zh-CN" hreflang="zh-CN" aria-current="page">简体中文</a></nav>
+  <main class="cockpit">
+    <header class="top">
+      <div class="brand"><img width="40" height="40" src="./art/logo.png" alt=""><span>SPACE<br>SHOOTING</span></div>
+      <div class="top-actions"><button id="guide-button" class="arcade small" type="button" aria-haspopup="dialog" aria-controls="guide">操作说明</button><button id="sound" class="arcade small" type="button" aria-pressed="false">声音开启</button></div>
+    </header>
+    <aside class="panel flight">
+      <div><span>得分</span><strong id="score">000000</strong></div>
+      <div><span>最高纪录</span><strong id="best">000000</strong></div>
+      <div><span>机身耐久</span><strong id="life" aria-label="机身耐久 3">■ ■ ■</strong></div>
+    </aside>
+    <section id="viewport" class="viewport" aria-label="太空射击战场">
+      <canvas id="field" width="520" height="640" tabindex="-1" aria-label="战机与外星生物的战场"></canvas>
+      <div class="screen-hud"><strong id="wave">WAVE 01</strong><span id="clock">00:00</span><button id="pause" class="arcade small" type="button" hidden>暂停</button></div>
+      <div id="banner" role="status" hidden></div>
+      <section class="overlay" id="intro">
+        <div class="intro-info"><p class="tag">太空舰队射击</p><h1 aria-label="太空射击">SPACE<br><em>SHOOTING</em></h1><p>拦截外星舰队，尽可能存活更久.<br>30秒敌人就会更多、更快.</p>
+        <button id="start" class="arcade primary" type="button" disabled>正在加载素材</button><p id="load-message" role="status" hidden></p></div>
+      </section>
+      <section class="overlay" id="paused" hidden><div class="card"><h2>暂停</h2><button id="resume" class="arcade primary" type="button">继续</button><button id="restart" class="arcade" type="button">新游戏</button></div></section>
+      <section class="overlay" id="results" hidden><div class="card"><h2>战斗结束</h2><strong id="final-score"></strong><p id="summary"></p><button id="retry" class="arcade primary" type="button">再次出击</button></div></section>
+    </section>
+    <div class="touch-actions" id="touch-actions" hidden aria-label="战机触屏操作">
+      <button id="touch-left" class="arcade" type="button" aria-label="向左移动">←</button>
+      <button id="touch-right" class="arcade" type="button" aria-label="向右移动">→</button>
+      <button id="touch-fire" class="arcade primary" type="button">发射</button>
+    </div>
+    <aside class="panel radar">
+      <span>距离下次增援</span><strong id="next">30s</strong>
+      <progress id="progress" max="30" value="0" aria-label="增援计时"></progress>
+      <div class="legend"><span><i class="purple"></i> 新月侦察兵</span><span><i class="orange"></i> 装甲炮兵</span><span><i class="green"></i> 发光突击兵</span></div>
+    </aside>
+    <footer class="controls"><span><kbd>←</kbd> <kbd>→</kbd> 移动</span><span><kbd>SPACE</kbd> 发射</span><span><kbd>ESC</kbd> 暂停</span><span class="touch-hint"><strong>移动端</strong> 左右拖动战场可移动并开火.</span></footer>
+  </main>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">玩法说明</h2>
+    <h3>触屏操作</h3>
+    <p>左右拖动可边移动边自动开火，也可用左右按钮移动并长按开火。右上角可暂停.</p>
+    <h3>PC 操作</h3>
+    <p>使用方向键或 A·D左右移动，空格键开火. Esc 或 P可暂停.</p>
+    <p>敌人会俯冲和发射能量弹。每30秒数量、速度与攻击频率都会上升。三点耐久耗尽后显示得分与存活时间.</p>
+    <form method="dialog"><button class="arcade primary" autofocus>关闭</button></form>
+  </dialog>
+  <script type="module" src="./zh/game.js?v=touch"></script>
+</body>
+</html>

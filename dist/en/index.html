@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <base href="../">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080e1e">
+  <meta name="description" content="Pilot a fighter against alien fleets in this 3D pixel-art space shooter. The invasion intensifies every 30 seconds.">
+  <meta property="og:title" content="Space Shooting · SPACE SHOOTING">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="30-second difficulty increases. Set a new record against alien fleets.">
+  <meta property="og:url" content="https://leejinho970715-star.github.io/space-shooting/en/">
+  <meta property="og:image" content="https://leejinho970715-star.github.io/space-shooting/art/space-og.png">
+  <meta property="og:image:width" content="1734">
+  <meta property="og:image:height" content="907">
+  <meta property="og:image:alt" content="Pixel fighter facing an alien fleet by a blue ringed planet">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./art/favicon.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="./art/logo.png">
+  <link rel="stylesheet" href="./style.css?v=wide-field">
+  <title>Space Shooting · SPACE SHOOTING</title>
+<style data-locales>.language-menu{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:8px max(10px,env(safe-area-inset-left));position:relative;z-index:30;color:#fff;background:#19162a;font:14px system-ui,sans-serif}.language-menu a{color:inherit;padding:5px 10px;text-decoration:none;border:1px solid #777187;border-radius:4px;white-space:nowrap}.language-menu [aria-current]{border-color:#aef2dc;color:#aef2dc}.language-menu a:focus-visible{outline:2px solid #fff}#game>.language-menu{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:max-content;max-width:100%;background:#19162adf}#game:has(>#intro[hidden])>.language-menu{display:none} body:has(>#game)>.language-menu{display:none}</style></head>
+<body><nav class="language-menu" aria-label="Language"><a href="./" lang="ko" hreflang="ko">한국어</a><a href="./en/" lang="en" hreflang="en" aria-current="page">English</a><a href="./ja/" lang="ja" hreflang="ja">日本語</a><a href="./zh/" lang="zh-CN" hreflang="zh-CN">简体中文</a></nav>
+  <main class="cockpit">
+    <header class="top">
+      <div class="brand"><img width="40" height="40" src="./art/logo.png" alt=""><span>SPACE<br>SHOOTING</span></div>
+      <div class="top-actions"><button id="guide-button" class="arcade small" type="button" aria-haspopup="dialog" aria-controls="guide">Controls</button><button id="sound" class="arcade small" type="button" aria-pressed="false">Sound on</button></div>
+    </header>
+    <aside class="panel flight">
+      <div><span>Score</span><strong id="score">000000</strong></div>
+      <div><span>Best</span><strong id="best">000000</strong></div>
+      <div><span>Hull</span><strong id="life" aria-label="Hull 3">■ ■ ■</strong></div>
+    </aside>
+    <section id="viewport" class="viewport" aria-label="Space Shooting arena">
+      <canvas id="field" width="520" height="640" tabindex="-1" aria-label="Arena with a fighter and alien creatures"></canvas>
+      <div class="screen-hud"><strong id="wave">WAVE 01</strong><span id="clock">00:00</span><button id="pause" class="arcade small" type="button" hidden>Paused</button></div>
+      <div id="banner" role="status" hidden></div>
+      <section class="overlay" id="intro">
+        <div class="intro-info"><p class="tag">Space fleet shooter</p><h1 aria-label="Space Shooting">SPACE<br><em>SHOOTING</em></h1><p>Hold off the alien fleet and survive as long as you can.<br>30s between enemy reinforcements.</p>
+        <button id="start" class="arcade primary" type="button" disabled>Loading assets</button><p id="load-message" role="status" hidden></p></div>
+      </section>
+      <section class="overlay" id="paused" hidden><div class="card"><h2>Paused</h2><button id="resume" class="arcade primary" type="button">Resume</button><button id="restart" class="arcade" type="button">New game</button></div></section>
+      <section class="overlay" id="results" hidden><div class="card"><h2>Battle over</h2><strong id="final-score"></strong><p id="summary"></p><button id="retry" class="arcade primary" type="button">Fly again</button></div></section>
+    </section>
+    <div class="touch-actions" id="touch-actions" hidden aria-label="Touch flight controls">
+      <button id="touch-left" class="arcade" type="button" aria-label="Move left">←</button>
+      <button id="touch-right" class="arcade" type="button" aria-label="Move right">→</button>
+      <button id="touch-fire" class="arcade primary" type="button">Fire</button>
+    </div>
+    <aside class="panel radar">
+      <span>Next wave in</span><strong id="next">30s</strong>
+      <progress id="progress" max="30" value="0" aria-label="Wave timer"></progress>
+      <div class="legend"><span><i class="purple"></i> Crescent scout</span><span><i class="orange"></i> Armored gunner</span><span><i class="green"></i> Glowing diver</span></div>
+    </aside>
+    <footer class="controls"><span><kbd>←</kbd> <kbd>→</kbd> Move</span><span><kbd>SPACE</kbd> Fire</span><span><kbd>ESC</kbd> Paused</span><span class="touch-hint"><strong>Mobile</strong> Drag across the arena to move and fire.</span></footer>
+  </main>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">How to play</h2>
+    <h3>Touch controls</h3>
+    <p>Drag side to side to move and fire. You can also use the arrow buttons and hold Fire. Pause is at the top right.</p>
+    <h3>PC Controls</h3>
+    <p>Use arrow keys or A·D to move and Space to fire. Esc or P to pause.</p>
+    <p>Aliens dive or fire. Every 30 seconds they grow faster, more numerous, and more aggressive. Losing all three hull points ends the run.</p>
+    <form method="dialog"><button class="arcade primary" autofocus>Close</button></form>
+  </dialog>
+  <script type="module" src="./en/game.js?v=touch"></script>
+</body>
+</html>
