@@ -100,3 +100,23 @@ dialog::backdrop{background:#030817d9}dialog h2{color:var(--cyan)}
   h1{font-size:clamp(21px,7dvh,42px)}
 }
 @media(prefers-reduced-motion:reduce){.arcade{transition:none}}
+
+@media (pointer:coarse) {
+  body:has(#touch-actions:not([hidden])) .language-menu {display:none}
+}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:560px) {
+  .cockpit {grid-template-rows:auto 1fr auto;grid-template-areas:"top arena radar" "flight arena touch" ". arena controls";grid-template-columns:24% minmax(0,calc(var(--field-height)*13/16)) 24%;gap:5px}
+  .top-actions {flex-wrap:nowrap}
+  .top .small {font-size:12px;padding-inline:3px;flex:1}
+  .panel {gap:4px;padding:5px}
+  .touch-actions {align-self:center;grid-template-columns:1fr 1fr;width:100%}
+  .controls {display:none}
+  #touch-fire {grid-column:1/-1;min-height:56px}
+  .viewport {width:100%}
+  .cockpit {--field-height:calc(100dvh - var(--top-inset) - var(--bottom-inset))}
+}
+
+@media (pointer:coarse) and (orientation:landscape) and (max-height:560px) {
+  .cockpit .game-credit {grid-column:1/-1}
+  .cockpit:has(#touch-actions:not([hidden])) .game-credit {display:none}
+}
